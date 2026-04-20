@@ -13,6 +13,11 @@ import { AutoExecute } from './views/AutoExecute';
 import { KnowledgeGraph } from './views/KnowledgeGraph';
 import { CommandCenter } from './views/CommandCenter';
 import { EnergyIntel } from './views/EnergyIntel';
+import { SalesCRM } from './views/SalesCRM';
+import { MarketingSystem } from './views/MarketingSystem';
+import { CommunicationHub } from './views/CommunicationHub';
+import { AutomationEngine } from './views/AutomationEngine';
+import { Marketplace } from './views/Marketplace';
 import { useStore } from './store';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles } from 'lucide-react';
@@ -41,18 +46,26 @@ export default function App() {
             {currentView === 'analytics' && <Analytics />}
             {currentView === 'ai-assistant' && <AIAssistantWorkspace />}
             {currentView === 'settings' && <Settings />}
+            {currentView === 'sales-crm' && <SalesCRM />}
             
+            {/* Core Growth Extensions */}
+            {currentView === 'marketing' && <MarketingSystem />}
+            {currentView === 'communication' && <CommunicationHub />}
+            {currentView === 'automation' && <AutomationEngine />}
+
             {/* Implemented Advanced Components */}
             {currentView === 'digital-twin' && <DigitalTwin />}
             {currentView === 'auto-execute' && <AutoExecute />}
             {currentView === 'knowledge-graph' && <KnowledgeGraph />}
             {currentView === 'command-center' && <CommandCenter />}
             {currentView === 'energy' && <EnergyIntel />}
+            {currentView === 'marketplace' && <Marketplace />}
             
             {/* Advanced Views (Placeholders for now) */}
             {![
               'dashboard', 'projects', 'resources', 'product', 
-              'analytics', 'ai-assistant', 'settings',
+              'analytics', 'ai-assistant', 'settings', 'sales-crm',
+              'marketing', 'communication', 'automation', 'marketplace',
               'digital-twin', 'auto-execute', 'knowledge-graph', 'command-center', 'energy'
             ].includes(currentView) && (
               <PlaceholderView 

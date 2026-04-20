@@ -4,7 +4,8 @@ export type ViewType =
   | 'dashboard' | 'projects' | 'resources' | 'product' | 'analytics' | 'ai-assistant' | 'settings'
   | 'digital-twin' | 'auto-execute' | 'org-dna' | 'knowledge-graph' | 'decision-intel' 
   | 'goals' | 'experimentation' | 'radar' | 'collaboration' | 'command-center' 
-  | 'marketplace' | 'governance' | 'energy' | 'memory';
+  | 'marketplace' | 'governance' | 'energy' | 'memory' | 'sales-crm'
+  | 'marketing' | 'communication' | 'automation';
 
 export type TaskStatus = 'backlog' | 'in-progress' | 'review' | 'done';
 

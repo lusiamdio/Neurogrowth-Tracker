@@ -19,7 +19,8 @@ import {
   ShieldCheck,
   BatteryCharging,
   BrainCircuit,
-  Cpu
+  Cpu,
+  Briefcase
 } from 'lucide-react';
 import { useStore, type ViewType } from '../store';
 import { cn } from '../lib/utils';
@@ -27,28 +28,27 @@ import { motion } from 'motion/react';
 
 const navItems: { id: ViewType; label: string; icon: any }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'projects', label: 'Projects', icon: FolderKanban },
-  { id: 'resources', label: 'Resources', icon: Users },
+  { id: 'projects', label: 'Core Projects', icon: FolderKanban },
+  { id: 'resources', label: 'Resource OS', icon: Users },
   { id: 'product', label: 'Product OS', icon: Rocket },
   { id: 'analytics', label: 'Decision Intel', icon: LineChart },
   { id: 'ai-assistant', label: 'AI COO', icon: Sparkles },
 ];
 
+const growthItems: { id: string; label: string; icon: any }[] = [
+  { id: 'sales-crm', label: 'Sales CRM', icon: Briefcase },
+  { id: 'marketing', label: 'Marketing Funnels', icon: Network },
+  { id: 'communication', label: 'Omnichannel Hub', icon: Dna },
+  { id: 'automation', label: 'Automation Flow', icon: GitBranch },
+];
+
 const advancedSystems: { id: string; label: string; icon: any }[] = [
   { id: 'digital-twin', label: 'Digital Twin', icon: GitBranch },
   { id: 'auto-execute', label: 'Autonomous Eng', icon: Cpu },
-  { id: 'org-dna', label: 'Org DNA', icon: Dna },
   { id: 'knowledge-graph', label: 'Knowledge Graph', icon: Network },
-  { id: 'decision-intel', label: 'Decision Log', icon: Scale },
-  { id: 'goals', label: 'Goals (OKRs)', icon: Target },
-  { id: 'experimentation', label: 'Experiments', icon: FlaskConical },
-  { id: 'radar', label: 'Strategic Radar', icon: Radar },
-  { id: 'collaboration', label: 'Live OS', icon: Radio },
+  { id: 'marketplace', label: 'AI Plugins', icon: Blocks },
   { id: 'command-center', label: 'Voice Command', icon: Mic },
-  { id: 'marketplace', label: 'Marketplace', icon: Blocks },
-  { id: 'governance', label: 'Governance', icon: ShieldCheck },
   { id: 'energy', label: 'Energy Intel', icon: BatteryCharging },
-  { id: 'memory', label: 'Memory System', icon: BrainCircuit },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
 
@@ -64,8 +64,8 @@ export function Sidebar() {
         <span className="font-bold text-lg hidden lg:block tracking-tight text-[#E5E7EB]">Neuro OS</span>
       </div>
 
-      <nav className="px-4 space-y-[2px] mb-8">
-        <div className="text-[10px] font-semibold text-[#808080] uppercase tracking-wider mb-3 px-2 hidden lg:block">Core Systems</div>
+      <nav className="px-4 space-y-[2px] mb-6">
+        <div className="text-[10px] font-semibold text-[#808080] uppercase tracking-wider mb-3 px-2 hidden lg:block">System Operations</div>
         {navItems.map((item) => (
           <button
             key={item.id}
@@ -78,6 +78,25 @@ export function Sidebar() {
             )}
           >
             <item.icon className={cn("w-4 h-4 shrink-0 transition-colors", currentView === item.id ? "text-[#6366F1]" : "text-[#808080] group-hover:text-[#a3a3a3]")} />
+            <span className="hidden lg:block text-sm font-medium">{item.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      <nav className="px-4 space-y-[2px] mb-6">
+        <div className="text-[10px] font-semibold text-[#808080] uppercase tracking-wider mb-3 px-2 hidden lg:block">Growth & CRM</div>
+        {growthItems.map((item) => (
+          <button
+            key={item.id}
+            onClick={() => setCurrentView(item.id as any)}
+            className={cn(
+              "w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200 group relative",
+              currentView === item.id 
+                ? "bg-[#1f1f1f] text-white shadow-sm" 
+                : "text-[#808080] hover:bg-[#1a1a1a] hover:text-[#d4d4d4]"
+            )}
+          >
+            <item.icon className={cn("w-4 h-4 shrink-0 transition-colors", currentView === item.id ? "text-pink-400" : "text-[#808080] group-hover:text-[#a3a3a3]")} />
             <span className="hidden lg:block text-sm font-medium">{item.label}</span>
           </button>
         ))}
