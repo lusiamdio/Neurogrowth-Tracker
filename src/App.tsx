@@ -5,6 +5,14 @@ import { Dashboard } from './views/Dashboard';
 import { ProjectsWorkspace } from './views/ProjectsWorkspace';
 import { Resources } from './views/Resources';
 import { Product } from './views/Product';
+import { Analytics } from './views/Analytics';
+import { Settings } from './views/Settings';
+import { AIAssistantWorkspace } from './views/AIAssistantWorkspace';
+import { DigitalTwin } from './views/DigitalTwin';
+import { AutoExecute } from './views/AutoExecute';
+import { KnowledgeGraph } from './views/KnowledgeGraph';
+import { CommandCenter } from './views/CommandCenter';
+import { EnergyIntel } from './views/EnergyIntel';
 import { useStore } from './store';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles } from 'lucide-react';
@@ -30,9 +38,27 @@ export default function App() {
             {currentView === 'projects' && <ProjectsWorkspace />}
             {currentView === 'resources' && <Resources />}
             {currentView === 'product' && <Product />}
-            {currentView === 'analytics' && <PlaceholderView title="Analytics Dashboard" />}
-            {currentView === 'ai-assistant' && <PlaceholderView title="Full AI Workspace" icon={<Sparkles className="w-12 h-12 text-blue-500 mb-4" />} />}
-            {currentView === 'settings' && <PlaceholderView title="Settings" />}
+            {currentView === 'analytics' && <Analytics />}
+            {currentView === 'ai-assistant' && <AIAssistantWorkspace />}
+            {currentView === 'settings' && <Settings />}
+            
+            {/* Implemented Advanced Components */}
+            {currentView === 'digital-twin' && <DigitalTwin />}
+            {currentView === 'auto-execute' && <AutoExecute />}
+            {currentView === 'knowledge-graph' && <KnowledgeGraph />}
+            {currentView === 'command-center' && <CommandCenter />}
+            {currentView === 'energy' && <EnergyIntel />}
+            
+            {/* Advanced Views (Placeholders for now) */}
+            {![
+              'dashboard', 'projects', 'resources', 'product', 
+              'analytics', 'ai-assistant', 'settings',
+              'digital-twin', 'auto-execute', 'knowledge-graph', 'command-center', 'energy'
+            ].includes(currentView) && (
+              <PlaceholderView 
+                title={currentView.replace('-', ' ').toUpperCase()} 
+              />
+            )}
           </motion.div>
         </AnimatePresence>
       </main>

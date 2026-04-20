@@ -2,7 +2,6 @@ import { useStore } from '../store';
 import { motion } from 'motion/react';
 import { Search, Filter, AlertCircle, TrendingUp, TrendingDown } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { AreaChart, Area, ResponsiveContainer, Tooltip } from 'recharts';
 
 export function Resources() {
   const { members } = useStore();
